@@ -168,7 +168,7 @@ section {
 }
 
 .gradient-text {
-  background: linear-gradient(100deg, #a78bfa, #e0aaff, #8ec5fc);
+  background: linear-gradient(100deg, #8b5cf6, #c084fc, #e9d5ff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -307,34 +307,405 @@ section {
   color: var(--muted);
 }
 
-/* SKILLS */
+/* PREMIUM PURPLE GLASSMORPHISM SKILLS */
+#skills .section-heading { text-align:left; margin-bottom:42px; }
+#skills .section-heading .eyebrow {
+  display:inline-block; padding:6px 18px; border:1px solid rgba(168,85,247,.55);
+  border-radius:999px; background:rgba(168,85,247,.08); margin-bottom:14px;
+}
+#skills .section-heading h2 { font-size:clamp(34px,4.5vw,48px); margin-bottom:8px; }
+#skills .section-heading p { max-width:620px; margin:0; }
+.skills { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.skill-card {
+  position:relative; min-width:0; min-height:126px; display:flex; align-items:center;
+  gap:18px; padding:20px; overflow:hidden; border:1px solid rgba(168,85,247,.38);
+  border-radius:20px; background:linear-gradient(135deg,rgba(168,85,247,.11),var(--card) 68%);
+  box-shadow:0 8px 24px rgba(91,33,182,.07);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.skill-card::before {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(115deg,rgba(168,85,247,.10),transparent 55%);
+  opacity:.65; pointer-events:none;
+}
+.skill-card:hover { transform:translateY(-6px); border-color:var(--accent); box-shadow:0 14px 32px rgba(124,58,237,.17); }
+.skill-icon {
+  position:relative; z-index:1; flex:0 0 70px; width:70px; height:70px;
+  display:grid; place-items:center; border:1px solid rgba(192,132,252,.55);
+  border-radius:16px; color:var(--accent2);
+  background:linear-gradient(145deg,rgba(168,85,247,.30),rgba(124,58,237,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 7px 18px rgba(124,58,237,.12);
+  font-size:29px;
+}
+.skill-info { position:relative; z-index:1; flex:1; min-width:0; }
+.skill-info h3 { color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:16px; line-height:1.35; margin-bottom:7px; }
+.skill-info p { color:var(--muted); font-size:13px; line-height:1.65; overflow-wrap:anywhere; }
+.skill-arrow {
+  position:relative; z-index:1; flex:0 0 34px; width:34px; height:34px;
+  display:grid; place-items:center; border-radius:50%; color:var(--accent);
+  background:rgba(168,85,247,.12); border:1px solid rgba(168,85,247,.25);
+  transition:transform .3s ease,background .3s ease;
+}
+.skill-card:hover .skill-arrow { transform:translateX(3px); background:rgba(168,85,247,.22); }
+body.light .skill-card { background:linear-gradient(135deg,#f5edff,#fff 72%); border-color:rgba(124,58,237,.25); box-shadow:0 8px 24px rgba(91,33,182,.06); }
+body.light .skill-card:hover { border-color:#8b5cf6; box-shadow:0 14px 30px rgba(124,58,237,.13); }
+body.light .skill-icon { color:#6d28d9; background:linear-gradient(145deg,#eadcff,#f7f0ff); border-color:#d8bdfb; }
+body.light .skill-info h3 { color:#241536; }
+body.light .skill-info p { color:#665477; }
+body.light .skill-arrow { color:#6d28d9; background:#efe5ff; border-color:#ddc8fb; }
+.skills-footer {
+  display:flex; align-items:center; justify-content:center; gap:14px; margin:30px auto 0;
+  color:var(--accent); font-family:'Space Grotesk',sans-serif; font-style:italic;
+  letter-spacing:.5px; text-align:center;
+}
 
-.skills {
+
+/* REAL CERTIFICATE IMAGE PREVIEWS */
+.certificate-preview {
+  display:block;
+  aspect-ratio: 16 / 10;
+  min-height:0;
+  padding:0;
+  overflow:hidden;
+  margin-bottom:15px;
+  border:1px solid rgba(192,132,252,.35);
+  border-radius:13px;
+  background:#fff;
+}
+.certificate-preview img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#fff;
+  transition:transform .35s ease;
+}
+.certificate-card:hover .certificate-preview img { transform:scale(1.035); }
+.certificate-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:13px;
+}
+.certificate-actions a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:8px 11px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:var(--accent);
+  background:rgba(168,85,247,.08);
+  font-size:11px;
+  font-weight:600;
+  transition:.25s ease;
+}
+.certificate-actions a:hover {
+  border-color:var(--accent);
+  background:rgba(168,85,247,.16);
+  transform:translateY(-2px);
+}
+.certificate-card { min-width:0; display:flex; flex-direction:column; }
+.certificate-card h3 { line-height:1.4; }
+.certificate-card p { flex:1; }
+.project-preview {
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  margin:0 0 20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(168,85,247,.18),rgba(19,19,38,.9));
+}
+.project-preview img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .4s ease;
+}
+.project-preview:hover img { transform:scale(1.045); }
+.project-image-hint {
+  color:var(--muted);
+  font-size:11px;
+  margin:-11px 0 14px;
+}
+@media(max-width:768px) {
+  .certificate-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+}
+@media(max-width:560px) {
+  .certificate-grid { grid-template-columns:1fr; }
+}
+
+/* ACHIEVEMENTS, CERTIFICATIONS & EDUCATION */
+
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+
+.info-card {
+  position:relative;
+  min-width:0;
+  padding:25px;
+  border:1px solid rgba(168,85,247,.34);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(168,85,247,.12),var(--card) 72%);
+  box-shadow:0 9px 26px rgba(91,33,182,.07);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  overflow:hidden;
+}
+
+.info-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--accent);
+  box-shadow:0 15px 32px rgba(124,58,237,.15);
+}
+
+.info-card-icon {
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  margin-bottom:18px;
+  border:1px solid rgba(192,132,252,.5);
+  border-radius:15px;
+  color:var(--accent2);
+  background:rgba(168,85,247,.14);
+  font-size:21px;
+}
+
+.info-card .info-label {
+  display:inline-block;
+  margin-bottom:9px;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+.info-card h3 {
+  margin-bottom:8px;
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;
+  line-height:1.4;
+}
+
+.info-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.75;
+}
+
+.info-card .info-meta {
+  margin-top:15px;
+  padding-top:13px;
+  border-top:1px solid var(--border);
+  color:var(--accent);
+  font-size:12px;
+  font-weight:600;
+}
+
+body.light .info-card {
+  background:linear-gradient(145deg,#f4ebff,#fff 75%);
+  border-color:rgba(124,58,237,.23);
+}
+body.light .info-card h3 { color:#241536; }
+body.light .info-card p { color:#665477; }
+body.light .info-card .info-meta { border-color:#e8dcf6; }
+
+.certificate-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
+  gap: 22px;
+  align-items: stretch;
 }
 
-.skill {
-  min-height: 76px;
+.certificate-card {
+  min-width: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid rgba(168,85,247,.35);
+  border-radius: 18px;
   background: var(--card);
-  border: 1px solid var(--border);
-  padding: 14px 10px;
-  border-radius: 15px;
-  font-weight: 500;
-  font-size: 14px;
-  transition: .3s;
+  transition: .3s ease;
 }
 
-.skill:hover {
+.certificate-card:hover {
   transform: translateY(-5px);
   border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 8px 20px rgba(168,85,247,.1);
+  box-shadow: 0 14px 30px rgba(124,58,237,.14);
+}
+
+.certificate-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border: 1px solid rgba(192,132,252,.35);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.certificate-preview img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #fff;
+}
+
+.certificate-card h3 {
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.certificate-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.certificate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+@media (max-width: 1100px) {
+  .certificate-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .certificate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .certificate-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.education-timeline {
+  position:relative;
+  max-width:850px;
+  margin:0 auto;
+  padding-left:34px;
+}
+.education-timeline::before {
+  content:"";
+  position:absolute;
+  top:10px;
+  bottom:10px;
+  left:10px;
+  width:2px;
+  background:linear-gradient(var(--accent2),rgba(168,85,247,.12));
+}
+.education-item {
+  position:relative;
+  margin-bottom:20px;
+  padding:22px 25px;
+  border:1px solid rgba(168,85,247,.32);
+  border-radius:18px;
+  background:linear-gradient(120deg,rgba(168,85,247,.10),var(--card) 70%);
+  box-shadow:0 8px 22px rgba(91,33,182,.06);
+}
+.education-item:last-child { margin-bottom:0; }
+.education-item::before {
+  content:"";
+  position:absolute;
+  left:-31px;
+  top:27px;
+  width:12px;
+  height:12px;
+  border:3px solid var(--bg);
+  border-radius:50%;
+  background:var(--accent2);
+  box-shadow:0 0 0 3px rgba(168,85,247,.22);
+}
+.education-item .education-period {
+  color:var(--accent);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+.education-item h3 {
+  margin:7px 0 5px;
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;
+}
+.education-item p {
+  color:var(--muted);
+  font-size:13px;
+}
+.education-item .education-status {
+  display:inline-block;
+  margin-top:12px;
+  padding:5px 11px;
+  border:1px solid rgba(168,85,247,.3);
+  border-radius:999px;
+  color:var(--accent);
+  background:rgba(168,85,247,.09);
+  font-size:11px;
+  font-weight:600;
+}
+body.light .education-item {
+  background:linear-gradient(120deg,#f4ebff,#fff 75%);
+  border-color:rgba(124,58,237,.24);
+}
+body.light .education-item h3 { color:#241536; }
+body.light .education-item::before { border-color:#f7f2ff; }
+
+@media (max-width: 1100px) {
+  .info-grid,
+  .certificate-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .info-grid,
+  .certificate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .info-card {
+    padding: 22px;
+  }
+
+  .certificate-preview {
+    min-height: 125px;
+  }
+}
+
+@media (max-width: 520px) {
+  .info-grid,
+  .certificate-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:520px) {
+  .education-timeline { padding-left:27px; }
+  .education-timeline::before { left:7px; }
+  .education-item { padding:19px; }
+  .education-item::before { left:-27px; }
 }
 
 /* PROJECTS */
@@ -355,7 +726,7 @@ section {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  min-height: 410px;
+  min-height: 390px;
   position: relative;
   overflow: hidden;
 }
@@ -683,6 +1054,63 @@ footer {
   transform: translateY(0);
 }
 
+
+.internship-grid { align-items:stretch; }
+.internship-card { display:flex; flex-direction:column; }
+.internship-card > p { margin:8px 0; }
+.internship-docs {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:10px;
+  margin-top:auto;
+  padding-top:16px;
+}
+.internship-doc {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+}
+.internship-doc img {
+  width:100%;
+  height:125px;
+  object-fit:contain;
+  background:#fff;
+  border:1px solid rgba(192,132,252,.35);
+  border-radius:10px;
+  padding:4px;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.internship-doc:hover img { transform:translateY(-3px); border-color:var(--accent); }
+.certificate-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.certificate-card {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--card);
+  box-shadow:0 8px 24px rgba(91,33,182,.06);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.certificate-card:hover { transform:translateY(-5px); border-color:var(--accent); box-shadow:0 14px 30px rgba(91,33,182,.13); }
+.certificate-card h3 { font-family:'Space Grotesk',sans-serif; font-size:17px; line-height:1.4; margin:0 0 9px; }
+.certificate-card p { color:var(--muted); font-size:13px; line-height:1.65; }
+.certificate-preview { display:block; aspect-ratio:16/10; overflow:hidden; margin-bottom:15px; border:1px solid rgba(192,132,252,.35); border-radius:12px; background:#fff; }
+.certificate-preview img { display:block; width:100%; height:100%; object-fit:contain; background:#fff; transition:transform .35s ease; }
+.certificate-preview:hover img { transform:scale(1.035); }
+.certificate-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:auto; padding-top:14px; }
+.certificate-actions a {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  padding:8px 12px; border:1px solid var(--border); border-radius:10px;
+  color:var(--accent); font-size:12px; font-weight:600; background:rgba(167,139,250,.07);
+  transition:.25s ease;
+}
+.certificate-actions a:hover { border-color:var(--accent); background:rgba(167,139,250,.15); transform:translateY(-2px); }
+
 /* TABLET */
 
 @media(max-width: 1000px) {
@@ -690,12 +1118,20 @@ footer {
     padding: 18px 5%;
   }
 
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
   section {
     padding: 85px 5%;
   }
 
   .skills {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .projects {
@@ -803,14 +1239,13 @@ footer {
     padding: 11px 15px;
   }
 
-  .skills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .skill {
-    min-height: 65px;
-  }
+  .skills { grid-template-columns:1fr; gap:14px; }
+   .skill-card { min-height:104px; padding:16px; gap:13px; }
+   .skill-icon { flex-basis:58px; width:58px; height:58px; border-radius:14px; font-size:24px; }
+   .skill-info h3 { font-size:15px; }
+   .skill-info p { font-size:12px; }
+   .skill-arrow { flex-basis:30px; width:30px; height:30px; }
+   .skills-footer { font-size:13px; gap:9px; }
 
   .projects {
     grid-template-columns: 1fr;
@@ -855,6 +1290,21 @@ footer {
   }
 }
 
+
+@media (max-width: 1000px) {
+  .certificate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .internship-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 768px) {
+  .certificate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .internship-grid { grid-template-columns:1fr; }
+}
+@media (max-width: 520px) {
+  .certificate-grid { grid-template-columns:1fr; }
+  .certificate-card { padding:16px; }
+  .internship-doc img { height:145px; }
+}
+
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -878,6 +1328,11 @@ footer {
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#internships">Internships</a>
+      <a href="#experience">Experience &amp; Training</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#education">Education</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -886,6 +1341,29 @@ footer {
     <button id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
   </div>
 </header>
+
+<!-- IMAGE PLACEHOLDERS
+  Selected certificates:
+    image 1.png  - Java Training (IIT Bombay)
+    image 2.png  - Java Full Stack Web Development (GEMS)
+    image 3.png  - Android App Development (Euphoria)
+    image 4.png  - Generative AI Training (Ardent Software)
+    image 5.png  - TCS iON AI Foundation
+    image 6.png  - SQL Analytics & BI on Databricks
+    image 7.png  - Deloitte Data Analytics Job Simulation
+    image 8.png  - Lloyds Banking Group UX Design Job Simulation
+    image 9.png  - Front-End Web Developer Bootcamp
+    image 10.png - TCS iON Career Edge: Interview & Job Readiness
+    image 11.png - Microsoft & CII Power Automate Session certificate
+  Project screenshots:
+    image 12.png - SchemeSaathi
+    image 13.png - Student Attendance System
+    image 14.png - Personal Portfolio
+    image 15.png - Student Management System
+    image 16.png - AI Resume Analyzer
+    image 17.png - Admin Dashboard
+  Profile: image_profile.jpg
+-->
 
 <main>
 
@@ -932,12 +1410,11 @@ footer {
   </div>
 
   <div class="about-box">
-    I am a Computer Science & Engineering student at
-    Dr. Sudhir Chandra Sur Institute of Technology and Sports Complex.
+    I am a final-year Computer Science and Engineering student at Dr. Sudhir Chandra Sur Institute of Technology and Sports Complex, passionate about building innovative, scalable, and user-friendly applications. My interests include Full-Stack Development, Android App Development, Web Technologies, and Generative AI.
 
-    I am passionate about Software Development, Web Technologies,
-    AI and UI/UX Design. I enjoy problem-solving, coding, and
-    building user-friendly applications.
+    I enjoy transforming ideas into practical solutions through coding, problem-solving, and continuous learning. I have hands-on experience working with technologies such as Java, Spring Boot, React.js, Python, Flask, UI/UX Design, MySQL, and REST APIs. I have also developed projects that combine modern web technologies with AI-powered features.
+
+    I am always eager to explore emerging technologies, enhance my technical skills, and take on new challenges. My goal is to grow as a software developer while contributing to impactful projects that solve real-world problems.
   </div>
 </section>
 
@@ -951,22 +1428,416 @@ footer {
   </div>
 
   <div class="skills">
-    <div class="skill">Java</div>
-    <div class="skill">Python</div>
-    <div class="skill">Generative AI</div>
-    <div class="skill">HTML5</div>
-    <div class="skill">CSS3</div>
-    <div class="skill">JavaScript</div>
-    <div class="skill">React.js</div>
-    <div class="skill">Node.js</div>
-    <div class="skill">Spring Boot</div>
-    <div class="skill">Cloud Computing</div>
-    <div class="skill">FastAPI</div>
-    <div class="skill">MySQL</div>
-    <div class="skill">Bootstrap</div>
-    <div class="skill">REST APIs</div>
-    <div class="skill">Git & GitHub</div>
-    <div class="skill">UI/UX Design</div>
+
+    <article class="skill-card">
+      <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+      <div class="skill-info"><h3>Programming Languages</h3><p>Java · Python · C · C++</p></div>
+    </article>
+
+    <article class="skill-card">
+      <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
+      <div class="skill-info"><h3>Frontend Development</h3><p>HTML5 · CSS3 · JavaScript · React.js · Bootstrap</p></div>
+    </article>
+
+    <article class="skill-card">
+      <div class="skill-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <div class="skill-info"><h3>Backend Development</h3><p>Node.js · Spring Boot · FastAPI · REST APIs</p></div>
+    </article>
+
+    <article class="skill-card">
+      <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+      <div class="skill-info"><h3>Database Management</h3><p>MySQL</p></div>
+    </article>
+
+    <article class="skill-card">
+      <div class="skill-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <div class="skill-info"><h3>Tools &amp; Platforms</h3><p>Git · GitHub · Cloud Computing</p></div>
+    </article>
+
+    <article class="skill-card">
+      <div class="skill-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <div class="skill-info"><h3>AI &amp; Design</h3><p>Generative AI · UI/UX Design</p></div>
+    </article>
+
+  </div>
+
+  <div class="skills-footer">
+    <i class="fa-solid fa-star"></i>
+    <span>Always learning, always building...</span>
+  </div>
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements" class="reveal">
+  <div class="section-heading">
+    <div class="eyebrow">Milestones &amp; recognition</div>
+    <h2>Achievements <span class="gradient-text">&amp; Highlights</span></h2>
+    <p>Competitions, recognitions and learning milestones from my journey.</p>
+  </div>
+
+  <div class="info-grid">
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-solid fa-trophy"></i></div>
+      <span class="info-label">Hackathon Participation</span>
+      <h3>Smart India Hackathon 2026 – Internal</h3>
+      <p>Participated in the internal Smart India Hackathon 2026 conducted at SurTech.</p>
+      <div class="info-meta">2026 · Participation</div>
+    </article>
+
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <span class="info-label">Cybersecurity Challenge</span>
+      <h3>TCS HackQuest Season 11</h3>
+      <p>Participated in Round 1 and worked through cybersecurity-themed challenges requiring investigation and problem-solving.</p>
+      <div class="info-meta">Season 11 · Round 1</div>
+    </article>
+
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-solid fa-code"></i></div>
+      <span class="info-label">Competitive Programming</span>
+      <h3>TCS CodeVita Season 14</h3>
+      <p>Participated in TCS CodeVita Season 14 Round 1, an international competitive programming contest, and applied problem-solving and programming skills to coding challenges.</p>
+      <div class="info-meta">November 2026 · Round 1 Participation</div>
+    </article>
+
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-solid fa-gears"></i></div>
+      <span class="info-label">Certificate of Achievement</span>
+      <h3>Power Automate Session – Microsoft &amp; CII</h3>
+      <p>Successfully participated in a Power Automate session organized by Microsoft in collaboration with the Confederation of Indian Industry (CII).</p>
+      <div class="info-meta">25 April 2026 · Certificate No. CT/25/106388</div>
+    </article>
+  </div>
+</section>
+
+<!-- INTERNSHIPS -->
+
+<section class="reveal" id="internships">
+  <div class="section-heading">
+    <div class="eyebrow">Industry-oriented learning</div>
+    <h2>My <span class="gradient-text">Internships</span></h2>
+    <p>Virtual internship programmes and selected opportunities.</p>
+  </div>
+
+  <div class="info-grid internship-grid">
+    <article class="info-card internship-card">
+      <div class="info-card-icon"><i class="fa-solid fa-award"></i></div>
+      <span class="info-label">2026</span>
+      <h3>Generative AI, Deep Learning &amp; Language Models</h3>
+      <p>Completed an 8-week virtual internship covering Generative AI, deep learning and language models through structured learning modules, assessments, practical assignments and project documentation.</p>
+      <div class="info-meta">Platform: EduSkills · AICTE Virtual Internship Program</div>
+    </article>
+
+    <article class="info-card internship-card">
+      <div class="info-card-icon"><i class="fa-brands fa-google"></i></div>
+      <span class="info-label">2026</span>
+      <h3>Google Cloud Generative AI Virtual Internship</h3>
+      <p>Selected for an 8-week virtual internship focused on Google Cloud and Generative AI concepts. The available document is an offer letter, so this is presented as a selection rather than a completed internship.</p>
+      <div class="info-meta">Platform: EduSkills · AICTE Virtual Internship Program</div>
+    </article>
+
+    <article class="info-card internship-card">
+      <div class="info-card-icon"><i class="fa-solid fa-brain"></i></div>
+      <span class="info-label">2026–2027</span>
+      <h3>Google AI/ML Virtual Internship</h3>
+      <p>Selected for an 8-week virtual internship covering Google AI/ML concepts and practical learning modules. The available document is an offer letter, so completion is not claimed.</p>
+      <div class="info-meta">Platform: EduSkills · AICTE Virtual Internship Program</div>
+    </article>
+  </div>
+</section>
+
+
+<!-- EXPERIENCE & TRAINING -->
+
+<section id="experience" class="reveal">
+  <div class="section-heading">
+    <div class="eyebrow">Hands-on learning</div>
+    <h2>Experience <span class="gradient-text">& Training</span></h2>
+    <p>Technical training, practical job simulations, workshops and industry exposure.</p>
+  </div>
+
+  <div class="info-grid">
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-brands fa-java"></i></div>
+      <span class="info-label">Technical Training</span>
+      <h3>Java Training – Spoken Tutorial</h3>
+      <p>Completed Java training through EduPyramids, SINE, IIT Bombay, with Core Java learning and an online assessment.</p>
+      <div class="info-meta">4 Credits · 95% Assessment Score · 2025</div>
+    </article>
+
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+      <span class="info-label">Full Stack Training</span>
+      <h3>Java Full Stack Web Development – GEMS</h3>
+      <p>Completed practical training covering Java, Spring Boot, MySQL and frontend development fundamentals.</p>
+      <div class="info-meta">30 Hours · 2025</div>
+    </article>
+
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-brands fa-android"></i></div>
+      <span class="info-label">App Development Training</span>
+      <h3>Android App Development – Euphoria</h3>
+      <p>Completed a structured training programme focused on Android application development.</p>
+      <div class="info-meta">30 Hours · March 2025</div>
+    </article>
+
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <span class="info-label">AI Training</span>
+      <h3>Generative AI – Ardent Software</h3>
+      <p>Completed a Generative AI training programme through the necessary training activities.</p>
+      <div class="info-meta">30 Hours · April 2026</div>
+    </article>
+
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-solid fa-briefcase"></i></div>
+      <span class="info-label">Virtual Job Simulations</span>
+      <h3>Forage – Tata, Deloitte & Lloyds Banking Group</h3>
+      <p>Completed job simulations in GenAI-powered data analytics, data analytics, technology development and UX design.</p>
+      <div class="info-meta">Practical task-based learning · 2026</div>
+    </article>
+
+    
+
+    <article class="info-card">
+      <div class="info-card-icon"><i class="fa-solid fa-building"></i></div>
+      <span class="info-label">Industry Exposure</span>
+      <h3>Industry Visit – ObjectSol Technologies</h3>
+      <p>Participated in an industry visit to ObjectSol Technologies, Salt Lake, Sector V, Kolkata, organized by the college departments.</p>
+      <div class="info-meta">10 September 2025</div>
+    </article>
+
+    
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="reveal">
+  <div class="section-heading">
+    <div class="eyebrow">Selected credentials</div>
+    <h2>Certifications <span class="gradient-text">&amp; Courses</span></h2>
+    <p>A curated selection of technical courses, professional learning and job simulations.</p>
+  </div>
+
+  <div class="certificate-grid">
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 1.png" target="_blank" rel="noopener noreferrer" aria-label="View Java Training certificate">
+        <img src="image 1.png" alt="Java Training certificate from EduPyramids and IIT Bombay" loading="lazy">
+      </a>
+      <h3>Java Training</h3>
+      <p><strong>EduPyramids · SINE, IIT Bombay</strong><br>Core Java training with a 95% online assessment score and 4 credits.</p>
+      <div class="certificate-actions">
+        <a href="image 1.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 1.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 2.png" target="_blank" rel="noopener noreferrer" aria-label="View Java Full Stack Web Development certificate">
+        <img src="image 2.png" alt="Java Full Stack Web Development certificate" loading="lazy">
+      </a>
+      <h3>Java Full Stack Web Development</h3>
+      <p><strong>GEMS · Genex Engineering &amp; Management Solutions</strong><br>Completed a 30-hour training programme covering Java, Spring Boot, MySQL and frontend fundamentals.</p>
+      <div class="certificate-actions">
+        <a href="image 2.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 2.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 3.png" target="_blank" rel="noopener noreferrer" aria-label="View Android App Development certificate">
+        <img src="image 3.png" alt="Android App Development training certificate" loading="lazy">
+      </a>
+      <h3>Android App Development Training</h3>
+      <p><strong>Euphoria</strong><br>Completed a 30-hour Android application development training programme.</p>
+      <div class="certificate-actions">
+        <a href="image 3.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 3.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 4.png" target="_blank" rel="noopener noreferrer" aria-label="View Generative AI Training certificate">
+        <img src="image 4.png" alt="Generative AI Training Programme certificate" loading="lazy">
+      </a>
+      <h3>Generative AI Training Programme</h3>
+      <p><strong>Ardent Software</strong><br>Completed 30 hours of Generative AI training from 6–22 April 2026.</p>
+      <div class="certificate-actions">
+        <a href="image 4.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 4.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 5.png" target="_blank" rel="noopener noreferrer" aria-label="View TCS iON AI Foundation certificate">
+        <img src="image 5.png" alt="TCS iON Career Edge AI Foundation certificate" loading="lazy">
+      </a>
+      <h3>TCS iON Career Edge – AI Foundation</h3>
+      <p><strong>TCS iON · Tata Consultancy Services</strong><br>Learning in AI fundamentals, generative AI, prompt engineering and responsible AI.</p>
+      <div class="certificate-actions">
+        <a href="image 5.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 5.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 6.png" target="_blank" rel="noopener noreferrer" aria-label="View Databricks SQL Analytics certificate">
+        <img src="image 6.png" alt="Get Started with SQL Analytics and BI on Databricks certificate" loading="lazy">
+      </a>
+      <h3>SQL Analytics &amp; BI on Databricks</h3>
+      <p><strong>Simplilearn SkillUp · Databricks</strong><br>Course completion in SQL analytics and business intelligence fundamentals.</p>
+      <div class="certificate-actions">
+        <a href="image 6.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 6.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 7.png" target="_blank" rel="noopener noreferrer" aria-label="View Deloitte Data Analytics job simulation certificate">
+        <img src="image 7.png" alt="Deloitte Data Analytics Job Simulation certificate" loading="lazy">
+      </a>
+      <h3>Data Analytics Job Simulation</h3>
+      <p><strong>Forage · Deloitte</strong><br>Practical job simulation focused on forensic technology and data analytics tasks.</p>
+      <div class="certificate-actions">
+        <a href="image 7.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 7.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 8.png" target="_blank" rel="noopener noreferrer" aria-label="View UX Design job simulation certificate">
+        <img src="image 8.png" alt="UX Design Introduction Job Simulation certificate" loading="lazy">
+      </a>
+      <h3>UX Design Introduction Job Simulation</h3>
+      <p><strong>Forage · Lloyds Banking Group</strong><br>Completed practical tasks in a UX design job simulation.</p>
+      <div class="certificate-actions">
+        <a href="image 8.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 8.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 9.png" target="_blank" rel="noopener noreferrer" aria-label="View Front-End Web Developer Bootcamp certificate">
+        <img src="image 9.png" alt="Front-End Web Developer Bootcamp certificate" loading="lazy">
+      </a>
+      <h3>Front-End Web Developer Bootcamp</h3>
+      <p><strong>Udemy · Meta Brains</strong><br>11-hour course covering HTML, CSS, JavaScript and React fundamentals.</p>
+      <div class="certificate-actions">
+        <a href="image 9.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 9.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 10.png" target="_blank" rel="noopener noreferrer" aria-label="View TCS iON Career Edge certificate">
+        <img src="image 10.png" alt="TCS iON Career Edge Interview and Job Readiness certificate" loading="lazy">
+      </a>
+      <h3>TCS iON Career Edge – Interview &amp; Job Readiness</h3>
+      <p><strong>TCS iON · Tata Consultancy Services</strong><br>Course covering communication, resume preparation, interview readiness and professional branding.</p>
+      <div class="certificate-actions">
+        <a href="image 10.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 10.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 11.png" target="_blank" rel="noopener noreferrer" aria-label="View Microsoft and CII Power Automate certificate">
+        <img src="image 11.png" alt="Certificate of Achievement for participating in a Power Automate session organized by Microsoft with CII" loading="lazy">
+      </a>
+      <h3>Power Automate Session</h3>
+      <p><strong>Microsoft · Confederation of Indian Industry (CII)</strong><br>Certificate of Achievement for participating in the Power Automate session on 25 April 2026.</p>
+      <div class="certificate-actions">
+        <a href="image 11.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 11.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 12.png" target="_blank" rel="noopener noreferrer" aria-label="View Introduction to Generative AI Studio certificate">
+        <img src="image 12.png" alt="Introduction to Generative AI Studio certificate by Simplilearn and Google Cloud" loading="lazy">
+      </a>
+      <h3>Introduction to Generative AI Studio</h3>
+      <p><strong>Simplilearn SkillUp · Google Cloud</strong><br>Completed an online course covering Generative AI Studio and its applications. Course completion declaration, not an official Google Cloud certification.</p>
+      <div class="certificate-actions">
+        <a href="image 12.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 12.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 13.png" target="_blank" rel="noopener noreferrer" aria-label="View Tata GenAI Powered Data Analytics Job Simulation certificate">
+        <img src="image 13.png" alt="Tata GenAI Powered Data Analytics Job Simulation certificate" loading="lazy">
+      </a>
+      <h3>GenAI-Powered Data Analytics Job Simulation</h3>
+      <p><strong>Forage · Tata</strong><br>Completed practical tasks involving exploratory data analysis, risk profiling, AI-powered delinquency prediction, business reporting and collections strategy.</p>
+      <div class="certificate-actions">
+        <a href="image 13.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 13.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 14.png" target="_blank" rel="noopener noreferrer" aria-label="View Introduction to Prompt Engineering with GitHub Copilot certificate">
+        <img src="image 14.png" alt="Introduction to Prompt Engineering with GitHub Copilot certificate" loading="lazy">
+      </a>
+      <h3>Introduction to Prompt Engineering with GitHub Copilot</h3>
+      <p><strong>Simplilearn SkillUp · Microsoft</strong><br>Completed an online course introducing prompt engineering concepts and their applications with GitHub Copilot. Course completion declaration, not an official Microsoft certification.</p>
+      <div class="certificate-actions">
+        <a href="image 14.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 14.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+    <article class="certificate-card">
+      <a class="certificate-preview" href="image 21.png" target="_blank" rel="noopener noreferrer" aria-label="View PwC Technology Consulting Simulation certificate">
+        <img src="image 21.png" alt="PwC Technology Consulting Simulation Certificate" loading="lazy">
+      </a>
+      <h3>Technology Consulting Simulation</h3>
+      <p><strong>PwC · Forage</strong><br>Completed practical consulting tasks involving interview guide creation, business requirements, roadmap development and executive summaries.</p>
+      <div class="certificate-actions">
+        <a href="image 21.png" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-eye"></i> View</a>
+        <a href="image 21.png" download><i class="fa-solid fa-download"></i> Download</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education" class="reveal">
+  <div class="section-heading">
+    <div class="eyebrow">Academic background</div>
+    <h2>My <span class="gradient-text">Education</span></h2>
+    <p>The academic foundation behind my interest in software development and technology.</p>
+  </div>
+
+  <div class="education-timeline">
+    <article class="education-item">
+      <span class="education-period">2023 – 2027 · Currently pursuing</span>
+      <h3>B.Tech in Computer Science & Engineering</h3>
+      <p>Dr. Sudhir Chandra Sur Institute of Technology & Sports Complex (MAKAUT), Kolkata</p>
+      <span class="education-status">Current CGPA: 7.44 / 10</span>
+    </article>
+
+    <article class="education-item">
+      <span class="education-period">2022 – 2023</span>
+      <h3>Senior Secondary – Class 12 (CBSE)</h3>
+      <p>DAV Public School, Pakur</p>
+      <span class="education-status">Percentage: 68%</span>
+    </article>
+
+    <article class="education-item">
+      <span class="education-period">2020 – 2021</span>
+      <h3>Secondary Education – Class 10 (ICSE)</h3>
+      <p>St. Joseph's School, Pakur</p>
+      <span class="education-status">Percentage: 72.6%</span>
+    </article>
   </div>
 </section>
 
@@ -974,7 +1845,7 @@ footer {
 
 <section id="projects" class="reveal">
   <div class="section-heading">
-    <div class="eyebrow">My recent work</div>
+    <div class="eyebrow">Selected work</div>
     <h2>Featured <span class="gradient-text">Projects</span></h2>
     <p>Some of the projects I have developed.</p>
   </div>
@@ -985,6 +1856,10 @@ footer {
 
     <div class="card">
       <div class="project-number">PROJECT 01 · AI / FULL STACK</div>
+      <a class="project-preview" href="image 15.png" target="_blank" rel="noopener noreferrer" aria-label="View SchemeSaathi application interface screenshot">
+        <img src="image 15.png" alt="SchemeSaathi application interface screenshot" loading="lazy">
+      </a>
+
       <h3>SchemeSaathi</h3>
 
       <p>
@@ -1029,6 +1904,10 @@ footer {
 
     <div class="card">
       <div class="project-number">PROJECT 02 · WEB DEVELOPMENT</div>
+      <a class="project-preview" href="image 16.png" target="_blank" rel="noopener noreferrer" aria-label="View Student Attendance System interface screenshot">
+        <img src="image 16.png" alt="Student Attendance System interface screenshot" loading="lazy">
+      </a>
+
       <h3>Student Attendance System</h3>
 
       <p>
@@ -1072,6 +1951,10 @@ footer {
 
     <div class="card">
       <div class="project-number">PROJECT 03 · FRONTEND</div>
+      <a class="project-preview" href="image 17.png" target="_blank" rel="noopener noreferrer" aria-label="View Personal Portfolio website screenshot">
+        <img src="image 17.png" alt="Personal Portfolio website screenshot" loading="lazy">
+      </a>
+
       <h3>Personal Portfolio</h3>
 
       <p>
@@ -1115,6 +1998,10 @@ footer {
 
     <div class="card">
       <div class="project-number">PROJECT 04 · JAVA / FULL STACK</div>
+      <a class="project-preview" href="image 18.png" target="_blank" rel="noopener noreferrer" aria-label="View Student Management System interface screenshot">
+        <img src="image 18.png" alt="Student Management System interface screenshot" loading="lazy">
+      </a>
+
       <h3>Student Management System</h3>
 
       <p>
@@ -1157,6 +2044,10 @@ footer {
 
     <div class="card">
       <div class="project-number">PROJECT 05 · AI / FULL STACK</div>
+      <a class="project-preview" href="image 19.png" target="_blank" rel="noopener noreferrer" aria-label="View AI Resume Analyzer interface screenshot">
+        <img src="image 19.png" alt="AI Resume Analyzer interface screenshot" loading="lazy">
+      </a>
+
       <h3>AI Resume Analyzer</h3>
 
       <p>
@@ -1199,6 +2090,10 @@ footer {
      
     <div class="card">
       <div class="project-number">PROJECT 06 · REACT / DATA VISUALIZATION</div>
+      <a class="project-preview" href="image 20.png" target="_blank" rel="noopener noreferrer" aria-label="View Admin Dashboard interface screenshot">
+        <img src="image 20.png" alt="Admin Dashboard interface screenshot" loading="lazy">
+      </a>
+
 
       <h3>Admin Dashboard</h3>
 
@@ -1494,10 +2389,10 @@ navbar.querySelectorAll("a").forEach(link => {
 // 5. TYPING ANIMATION
 
 const roles = [
-  "Software Developer",
-  "Web Developer",
   "Full Stack Developer",
-  "AI Enthusiast"
+  "Android App Developer",
+  "Generative AI Enthusiast",
+  "Software Developer"
 ];
 
 const typingElement = document.getElementById("typing");
