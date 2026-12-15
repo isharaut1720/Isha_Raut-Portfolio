@@ -2480,24 +2480,37 @@ typeEffect();
 
 const revealElements = document.querySelectorAll(".reveal");
 
-const revealObserver = new IntersectionObserver(function(entries, observer) {
+if ("IntersectionObserver" in window) {
 
-  entries.forEach(entry => {
+  const revealObserver = new IntersectionObserver(function(entries, observer) {
 
-    if (entry.isIntersecting) {
+    entries.forEach(entry => {
 
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
+      if (entry.isIntersecting) {
 
-    }
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
 
+      }
+
+    });
+
+  }, {
+    threshold: 0
   });
 
-}, { threshold: 0.12 });
+  revealElements.forEach(element => {
+    revealObserver.observe(element);
+  });
 
-revealElements.forEach(element => {
-  revealObserver.observe(element);
-});
+} else {
+
+  // Fallback: show sections if IntersectionObserver is unavailable
+  revealElements.forEach(element => {
+    element.classList.add("show");
+  });
+
+}
 
 
 // 7. ACTIVE NAVIGATION LINK
