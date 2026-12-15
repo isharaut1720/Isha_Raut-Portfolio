@@ -1299,10 +1299,46 @@ footer {
   .certificate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
   .internship-grid { grid-template-columns:1fr; }
 }
+
 @media (max-width: 520px) {
-  .certificate-grid { grid-template-columns:1fr; }
-  .certificate-card { padding:16px; }
-  .internship-doc img { height:145px; }
+  /* CERTIFICATIONS - MOBILE FIX */
+
+  .certificate-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .certificate-card {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .certificate-preview {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .certificate-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .certificate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .certificate-actions a {
+    font-size: 12px;
+  }
+
+  .internship-doc img {
+    height: 145px;
+  }
 }
 
 @media(prefers-reduced-motion: reduce) {
